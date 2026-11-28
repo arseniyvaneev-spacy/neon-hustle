@@ -31,6 +31,8 @@ Ein Endless-Hopper im Neon-Cyberpunk-Look fürs iPhone. Du bist Kurier eines Syn
 | Katzen | Vier Katzen sitzen am Rand. Manchmal springt eine und schubst dich eine Spalte zur Seite – nie in eine Wand. |
 | Stadt aus Blöcken | Avenuen mit Namen, Zebrastreifen, Gassen mit Gebäuden am Rand, Plätze, Parks mit Bäumen und Flüsse. Spalten 2–6 sind in Gassen und Plätzen immer frei, Parks haben immer eine Lücke von 3 Spalten. Parks und Flüsse entstehen aus Rauschen (Value-Noise), der Daily ist für alle gleich. |
 | Bau-Animation | Die Stadt baut sich vor dir von der Mitte nach außen auf. Deine Reihe und die nächste sind immer fertig. |
+| Schwarzmarkt | Beute wird zu Credits (1 pro ◆, 10 pro Mission). Im Safehouse wird Beute **gebunkert**; stirbst du vorher, sind 30 % der ungebunkerten Beute weg. Credits kaufen Ausrüstung für einen Run (2 Slots, nicht im Daily): Startschild, Kaltstart, Leap-Akku, Schmiergeld, Katzenfutter, Zweite Chance. Stellschrauben: `SHOP`, `ITEMS`. |
+| Lebendige Stadt | Wetter pro Run (Regen, Smog, Neon-Schnee; im Daily für alle gleich, reine Optik), Passanten in Gassen und Parks, die ab Heat 3 wegrennen, senkrechte Holo-Werbung an den Fassaden, und SPIEGEL kommentiert, was du tust (Near-Miss, Rückwärts, Stillstand, Supersprung …). Stellschrauben: `WEATHER`, `PEDS`, `HOLO`, `REACT`. |
 | Blackout | Stadt dunkel, nur Lichtkreis und Scheinwerfer; keine Drohnen, Heat kühlt doppelt |
 | Rush Hour | Verkehr 45 % schneller, Beute zählt doppelt |
 | Razzia | Heat +2 und Drohnenstaffel; wer überlebt, bekommt Bonus |
@@ -65,7 +67,7 @@ Eigener Modus, freigeschaltet ab Rang **Runner**: Verkehr 1,6× so schnell, Punk
 - **Garderobe:** vier Outfits, freigeschaltet bei 0, 4, 8 und 12 Sternen; sie ändern nur die Farben deiner Figur.
 - **Bezirke:** Sektor 7, Hafen 9, Neon-Basar, Kuppelstadt und Untergrund, freigeschaltet über deinen Rang. Jeder hat eigene Farben und eine eigene Mischung aus Straßen, Kanälen, Bahnen, Lasern und Safehouses. Der Daily Run läuft immer in Sektor 7.
 
-Fortschritt, Rekorde, Missionen, Outfit und Bezirk werden nur im Browser auf deinem Gerät gespeichert.
+Fortschritt, Rekorde, Missionen, Credits, Ausrüstung, Outfit und Bezirk werden nur im Browser auf deinem Gerät gespeichert.
 
 ## Aufbau
 

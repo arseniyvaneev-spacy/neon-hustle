@@ -255,6 +255,29 @@
   }
   #mute.off { color: var(--dim); border-color: var(--dim); box-shadow: none; text-decoration: line-through; }
   #mute:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+  /* Schwarzmarkt */
+  #shop .panel { grid-template-columns: minmax(0, 1fr); }
+  #shop h1 { font-size: clamp(24px, 7.6vw, 48px); }
+  #bank { font: 600 11px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+  #bank b { color: var(--cyan); font-weight: 700; }
+  #bank em { color: var(--magenta); font-style: normal; }
+  .credits { font: 700 15px var(--display); color: var(--gold); letter-spacing: .1em; text-shadow: 0 0 8px rgb(249 200 14 / .5); }
+  .gear-info { font-size: 14px; color: var(--dim); }
+  .gear-info b { color: var(--cyan); }
+  .shop-list { display: grid; gap: 8px; width: 100%; text-align: left; }
+  .shop-item { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid rgb(166 77 255 / .35); background: rgb(13 2 33 / .6); }
+  .shop-item.packed { border-color: var(--cyan); box-shadow: 0 0 10px rgb(5 217 232 / .35); }
+  .shop-item strong { font: 700 13px var(--display); color: var(--ink); }
+  .shop-item .price { font: 700 13px var(--display); color: var(--gold); }
+  .shop-item p { grid-column: 1 / -1; margin: 0; max-width: none; justify-self: stretch; text-align: left; font-size: 15px; color: var(--dim); }
+  .shop-item .row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center; }
+  .shop-item .row span { font-size: 14px; color: var(--ink); }
+  .shop-item .row .btn { font-size: 10px; letter-spacing: .06em; padding: 6px 10px; min-height: 38px; }
+  .shop-item .btn.small:disabled { opacity: .45; cursor: default; }
+  #creditsOver { color: var(--ink); font-size: 15px; }
+  #creditsOver b { color: var(--gold); }
+  #creditsOver em { color: var(--magenta); font-style: normal; }
   @keyframes pulse { 50% { opacity: .45; } }
   @keyframes glitch {
     0%, 86%, 100% { transform: none; }
@@ -275,6 +298,7 @@
   <div class="col right">
     <div id="best">Best 0</div>
     <div id="loot">◆ 0</div>
+    <div id="bank"></div>
   </div>
 </div>
 <div id="combo" hidden><b id="comboMult">×2</b><span id="comboCount">Combo 6</span><i><u id="comboBar"></u></i></div>
@@ -295,6 +319,8 @@
       <button id="playBtn" class="btn primary" type="button">Spielen</button>
       <button id="dailyBtn" class="btn" type="button">Daily Run</button>
     </div>
+    <div class="gear-info" id="gearInfo"></div>
+    <button id="shopBtn" class="btn" type="button">Schwarzmarkt</button>
     <button id="tripBtn" class="btn trip" type="button">Cosmic Neon-Trip</button>
     <button id="fxBtn" class="btn small" type="button">Trip-Effekte: voll</button>
     <div class="note" id="dailyInfo"></div>
@@ -314,6 +340,7 @@
       <p><b>Supersprung</b> (Leertaste, Shift oder der Knopf rechts unten): springt 2 oder 3 Reihen auf einmal. Danach 7 Sekunden Pause. <b>Katzen</b> am Rand schubsen dich manchmal eine Spalte zur Seite. Die Stadt baut sich vor dir auf – die Reihe, auf die du springst, ist immer fertig.</p>
       <p>Im <b>Cosmic Neon-Trip</b> gelten dieselben Regeln. Nachbilder und Farbdrift sind reine Spiel-Optik, keine Substanz-Anleitung.</p>
       <p><b>⬡ Power-ups</b>: Schild, Zeitlupe, Tarnmodus, Magnet.</p>
+      <p><b style="color:var(--gold)">Schwarzmarkt</b>: Beute wird zu Credits. Im <b>Safehouse</b> bunkerst du sie – wer vorher stirbt, verliert 30 % der ungebunkerten Beute. Mit Credits kaufst du Ausrüstung für einen Run (nicht im Daily).</p>
       <p><b>Datenkanal</b>: auf die leuchtenden Pads springen, nicht in den Strom. <b>Safehouse</b>: hier kühlt Heat schnell ab, Drohnen kommen nicht rein.</p>
       <p>Ohne Pause vorwärts = <b>Combo-Multiplikator</b>. Knapp an Autos vorbei = <b style="color:var(--magenta)">Bonus</b>.</p>
       <p><b style="color:var(--gold)">◆ Beute</b> gibt Punkte, macht dich aber heiß. Mehr <b style="color:var(--magenta)">Heat</b> heißt: schnellerer Verkehr und Polizei-Drohnen. Wer untertaucht, kühlt ab.</p>
@@ -359,6 +386,18 @@
     <button id="districtBackBtn" class="btn" type="button">Zurück</button>
   </div>
 </div>
+<div class="overlay" id="shop" hidden>
+  <div class="panel">
+    <div class="tag">Hinterhof · nur gegen Credits</div>
+    <h1>SCHWARZMARKT</h1>
+    <div class="credits" id="shopCredits"></div>
+    <p class="note">Pack bis zu <b id="shopSlots">2</b> Teile ein. Jedes Teil hält einen Run und wird beim Start verbraucht. Im Daily Run bleibt die Ausrüstung im Spind, damit er für alle gleich ist.</p>
+    <p class="note">Credits: jede ◆ Beute = 1, jede Mission = 10. Stirbst du, sind <b>30 %</b> der Beute weg, die du noch nicht im <b>Safehouse</b> gebunkert hast.</p>
+    <div class="shop-list" id="shopList"></div>
+    <button id="shopBackBtn" class="btn" type="button">Zurück</button>
+  </div>
+</div>
+
 <div class="overlay" id="archive" hidden>
   <div class="panel">
     <div class="tag">Erinnerungen</div>
@@ -374,6 +413,7 @@
     <div class="note" id="overMode"></div>
     <h1 id="overScore">0</h1>
     <p id="overBest"></p>
+    <p id="creditsOver"></p>
     <div class="memory" id="memoryBox" hidden><b id="memoryTitle"></b><p id="memoryText"></p></div>
     <div class="rank" id="rankOver"></div>
     <div class="missions" id="missionsOver"></div>
@@ -558,8 +598,21 @@
     safe:    ['Gut. Er hat deine Spur verloren. Für den Moment.'],
     // selten: „Eins“ – aber die Farbe stimmt nicht
     false:   ['Bleib kurz stehen, Sieben. Nur kurz.', 'Du kannst jetzt aufhören. Es ist vorbei.'],
-    intro:   [['eins', 'Wach auf, Sieben. Und lauf.'], ['spiegel', 'Da bist du ja.']]
+    intro:   [['eins', 'Wach auf, Sieben. Und lauf.'], ['spiegel', 'Da bist du ja.']],
+    // Reaktionen auf das, was du gerade tust (react(): höchstens alle REACT.cooldown Sekunden, jede Sorte einmal pro Run)
+    near:    ['Du warst knapp. Absichtlich?', 'Das Auto hat dich gesehen. Ich auch.', 'Noch ein Zentimeter, Sieben.'],
+    back:    ['Zurück? Da war nichts mehr für dich.', 'Rückwärts kommst du mir näher.'],
+    still:   ['Warum bleibst du stehen? Gefällt dir, was du siehst?', 'Stillstand steht dir.'],
+    leap:    ['Du springst, als würdest du fliehen.', 'Höher. Ich sehe trotzdem alles.'],
+    cat:     ['Selbst die Katzen spielen mit dir.', 'Die Katzen gehören mir. Wusstest du das nicht?'],
+    combo:   ['So schnell. Vor wem rennst du eigentlich?', 'Du bist schnell geworden. Schneller als früher.'],
+    shield:  ['Ein Schild. Wie rührend.', 'Das Glas ist gesprungen. Nicht nur das.'],
+    rich:    ['So viel Beute und kein Versteck. Mutig.', 'Je mehr du trägst, desto lauter wirst du.'],
+    revive:  ['Gekauftes Glück hält nicht lange, Sieben.', 'Interessant. Du stehst wieder auf.'],
+    bank:    ['Gut. Was gebunkert ist, kann sie dir nicht nehmen.', 'Sicher verstaut. Weiter.']
   };
+  // Wer spricht bei welcher Reaktion
+  const REACT = { cooldown: 12, chance: .55, voice: { bank: 'eins' } };
   let story = { found: 0, intro: false, chapter: 0 };
   try { const st = JSON.parse(localStorage.getItem('nh-story')); if (st && Number.isFinite(st.found)) story = Object.assign(story, st); } catch (e) {}
   const saveStory = () => { try { localStorage.setItem('nh-story', JSON.stringify(story)); } catch (e) {} };
@@ -590,6 +643,25 @@
     maxStage: 6
   };
   const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+  // ---------- Lebendige Stadt ----------
+  // Wetter: pro Run eines, aus dem Seed – im Daily für alle gleich. Reine Optik, die Regeln bleiben gleich.
+  const WEATHER = {
+    regen:  { name: 'REGEN',       sub: 'Die Straßen glänzen. Niemand schaut hoch.' },
+    smog:   { name: 'SMOG',        sub: 'Die Luft schmeckt nach Kupfer.' },
+    schnee: { name: 'NEON-SCHNEE', sub: 'Es schneit Farbe. Das sollte es nicht.' }
+  };
+  const WEATHER_KEYS = Object.keys(WEATHER);
+  // Passanten laufen in Gassen, auf Plätzen und in Parks. Ab PEDS.fleeHeat (oder bei Razzia) rennen sie weg.
+  const PEDS = { max: 7, speed: .45, fleeSpeed: 2.6, fleeHeat: 3, umbrella: .45 };
+  // Holo-Werbung: senkrechte Leuchtschrift an den Fassaden einer Gasse. Kommst du nah, liest du manchmal etwas anderes.
+  const HOLO = {
+    share: 3,           // jede so-vielte Fassade bekommt eine Tafel
+    near: 1,            // so viele Reihen Abstand gelten als „nah“
+    words: ['ATME', 'BLEIB', 'GLÜCK', 'KAUF', 'LÄCHLE', 'SCHLAF', 'STILL', 'SIEH', 'GEHORCHE', 'VERGISS', 'SIEH HER', 'ZÄHL MIT', 'ALLES OK', 'NICHT WACH'],
+    nearWord: 'SIEBEN'
+  };
+  let weather = 'regen', peds = [], reactCd = 0, idleT = 0;
+  const snow = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), sp: .04 + Math.random() * .07, ph: Math.random() * 6.28, s: 1.5 + Math.random() * 2, c: ['#ff6bd6', '#7df9ff', '#ffffff', '#c86bff'][Math.floor(Math.random() * 4)] }));
   // ---------- Intro jeder Runde ----------
   // Nahaufnahme: Sonnenbrille gleitet auf die Augen – dann zoomt die Kamera zurück ins Spiel. Antippen überspringt.
   const INTRO = {
@@ -1020,7 +1092,8 @@
       if (a.done || missionValue(a) < a.target) continue;
       const before = rankIdx(), starsBefore = ms.stars;
       a.done = true; ms.stars++; saveMissions();
-      popup(player.col + .5, player.row + 1.8, '★ MISSION ERFÜLLT', P.cyan);
+      wallet.credits += SHOP.missionCredit; missionCredits += SHOP.missionCredit; saveWallet();   // sofort sicher
+      popup(player.col + .5, player.row + 1.8, '★ MISSION ERFÜLLT +' + SHOP.missionCredit + ' CR', P.cyan);
       Sound.sting('win');
       if (rankIdx() > before) {
         popup(player.col + .5, player.row + 2.6, 'NEUER RANG: ' + RANKS[rankIdx()].toUpperCase(), P.gold);
@@ -1069,6 +1142,49 @@
     document.getElementById('start').hidden = true;
     document.getElementById('archive').hidden = false;
   }
+  // ---------- Schwarzmarkt-Bildschirm ----------
+  function gearText() {
+    const packed = wallet.packed.filter(id => (wallet.owned[id] || 0) > 0);
+    if (!packed.length) return 'Ausrüstung: leer – hol dir was im Schwarzmarkt';
+    return 'Ausrüstung: <b>' + packed.map(id => itemFor(id).name).join('</b> + <b>') + '</b> (nicht im Daily)';
+  }
+  function renderShop() {
+    document.getElementById('shopCredits').textContent = 'Kasse: ' + wallet.credits + ' Credits';
+    document.getElementById('shopSlots').textContent = SHOP.slots;
+    const list = document.getElementById('shopList');
+    list.innerHTML = '';
+    for (const it of ITEMS) {
+      const have = wallet.owned[it.id] || 0, packed = wallet.packed.includes(it.id);
+      const d = document.createElement('div');
+      d.className = 'shop-item' + (packed ? ' packed' : '');
+      d.innerHTML = `<strong></strong><span class="price">${it.price} CR</span><p></p><div class="row"><span>Vorrat: ${have}</span></div>`;
+      d.querySelector('strong').textContent = it.name; d.querySelector('p').textContent = it.text;
+      const buy = document.createElement('button');
+      buy.type = 'button'; buy.className = 'btn small'; buy.textContent = 'Kaufen'; buy.disabled = wallet.credits < it.price;
+      buy.addEventListener('click', () => {
+        if (wallet.credits < it.price) return;
+        wallet.credits -= it.price; wallet.owned[it.id] = have + 1;
+        if (!packed && wallet.packed.length < SHOP.slots) wallet.packed.push(it.id);   // freier Slot: gleich einpacken
+        saveWallet(); Sound.init(); Sound.loot(); renderShop();
+      });
+      const pack = document.createElement('button');
+      pack.type = 'button'; pack.className = 'btn small';
+      pack.textContent = packed ? 'Eingepackt ✓' : 'Einpacken';
+      pack.disabled = !packed && (have === 0 || wallet.packed.length >= SHOP.slots);
+      pack.addEventListener('click', () => {
+        if (packed) wallet.packed = wallet.packed.filter(id => id !== it.id);
+        else if (have > 0 && wallet.packed.length < SHOP.slots) wallet.packed.push(it.id);
+        saveWallet(); renderShop();
+      });
+      d.querySelector('.row').append(buy, pack);
+      list.append(d);
+    }
+  }
+  function openShop() {
+    renderShop();
+    document.getElementById('start').hidden = true;
+    document.getElementById('shop').hidden = false;
+  }
   function showStart() {
     fillMissions();
     syncTripButtons();
@@ -1082,7 +1198,10 @@
     document.getElementById('wardrobe').hidden = true;
     document.getElementById('districts').hidden = true;
     document.getElementById('archive').hidden = true;
+    document.getElementById('shop').hidden = true;
     document.getElementById('start').hidden = false;
+    document.getElementById('gearInfo').innerHTML = gearText();
+    document.getElementById('shopBtn').textContent = `Schwarzmarkt · ${wallet.credits} CR`;
     document.getElementById('archiveBtn').textContent = `Archiv · ${story.found}/${MEMORIES.length}`;
     state = 'menu';
   }
@@ -1281,6 +1400,32 @@
     const t = ((l.t % LASER.cycle) + LASER.cycle) % LASER.cycle;
     return t < LASER.off ? 'off' : t < LASER.off + LASER.charge ? 'charge' : 'on';
   }   // Anteil der Reihen mit einem Power-up
+  // ---------- Schwarzmarkt ----------
+  // Beute wird am Ende des Runs zu Credits. Im Safehouse wird sie „gebunkert“ (sicher).
+  // Stirbst du, ist ein Teil der UNgebunkerten Beute weg. Gekauft wird Ausrüstung für genau einen Run.
+  const SHOP = {
+    lootCredit: 1,      // Credits pro ◆ Beute
+    missionCredit: 10,  // Credits pro erfüllter Mission
+    deathLoss: .30,     // so viel der ungebunkerten Beute geht beim Tod verloren (0–1)
+    slots: 2            // so viele Teile darfst du pro Run einpacken
+  };
+  const ITEMS = [
+    { id: 'shield', name: 'Startschild',   price: 15, text: 'Du startest mit EMP-Schild.' },
+    { id: 'kalt',   name: 'Kaltstart',     price: 12, text: 'Bis Reihe 30 macht Beute dich nur halb so heiß.' },
+    { id: 'akku',   name: 'Leap-Akku',     price: 10, text: 'Nach deinem ersten Supersprung gibt es keine Pause.' },
+    { id: 'bribe',  name: 'Schmiergeld',   price: 20, text: 'Erreichst du Heat 4, zahlt das Syndikat: Heat sinkt einmal um 2.' },
+    { id: 'food',   name: 'Katzenfutter',  price: 8,  text: 'Katzen schubsen dich nicht – eine bringt dir sogar Beute.' },
+    { id: 'revive', name: 'Zweite Chance', price: 40, text: 'Einmal pro Run: statt zu sterben, stehst du auf der nächsten sicheren Reihe wieder auf.' }
+  ];
+  const itemFor = id => ITEMS.find(it => it.id === id);
+  let wallet = { credits: 0, owned: {}, packed: [] };
+  try {
+    const w = JSON.parse(localStorage.getItem('nh-wallet'));
+    if (w && Number.isFinite(w.credits)) wallet = { credits: Math.max(0, Math.floor(w.credits)), owned: w.owned || {}, packed: (w.packed || []).filter(itemFor).slice(0, SHOP.slots) };
+  } catch (e) {}
+  const saveWallet = () => { try { localStorage.setItem('nh-wallet', JSON.stringify(wallet)); } catch (e) {} };
+  // gear = was in DIESEM Run wirkt, gearUsed = was davon schon ausgelöst wurde
+  let gear = {}, gearUsed = {}, bankedLoot = 0, missionCredits = 0;
   let pw = {}, invuln = 0, powersKey = '';
   let points = 0, combo = 0, comboTimer = 0, mult = 1, hopId = 0, nmHop = -1, slow = 0, popups = [];
   let lastSafehouse = 0, inSafehouse = false;
@@ -1465,7 +1610,7 @@
     return rows.get(i);
   }
 
-  function reset() {
+  function reset(live) {               // live = echter Run (nicht die Kulisse hinter dem Menü)
     runEnded = false;
     rows = new Map(); genMax = -7; lastSafehouse = 0; inSafehouse = false;
     city = { kind: '', remain: 0, index: 0, blocks: [], name: '', hue: '#05d9e8' }; landSeed = hashStr(runSeed);
@@ -1482,6 +1627,16 @@
     points = 0; combo = 0; comboTimer = 0; mult = 1; hopId = 0; nmHop = -1; slow = 0; popups = [];
     pw = {}; invuln = 0; powersKey = ''; renderPowers();
     tripStage = 1;
+    // Schwarzmarkt: eingepackte Teile wirken in diesem Run (nicht im Daily und nicht in der Menü-Kulisse)
+    gear = {}; gearUsed = {}; bankedLoot = 0; missionCredits = 0;
+    if (live && mode !== 'daily') {
+      for (const id of wallet.packed) if ((wallet.owned[id] || 0) > 0) { wallet.owned[id]--; gear[id] = true; }
+      saveWallet();
+    }
+    if (gear.shield) pw.shield = 1;
+    weather = WEATHER_KEYS[hashStr(runSeed + ':wetter') % WEATHER_KEYS.length];
+    peds = []; reactCd = 6; idleT = 0;
+    updateBank();
     hunter = { on: false, row: -99, col: 4, beatT: 0 };
     radioQ = []; radioCur = null; radioSaid = {}; foundThisRun = -1;
     document.getElementById('radio').hidden = true; document.getElementById('hunterEdge').style.opacity = 0;
@@ -1548,6 +1703,11 @@
         c.t -= dt;
         const u = 1 - Math.max(0, c.t) / c.dur;
         c.u = u; c.x = c.fx + (c.tx - c.fx) * u; c.row = c.fr + (c.tr - c.fr) * u; c.air = Math.sin(u * Math.PI);
+        if (c.phase === 'pounce' && !c.pushed && u > .58 && u < .90 && Math.abs(c.row - player.row) < .7 && Math.abs(c.x - (player.col + .5)) < .9 && gear.food) {
+          c.pushed = true;                          // Katzenfutter: kein Schubsen – die erste Katze bringt Beute
+          popup(player.col + .5, player.row + 1.2, 'MIAU ♥', '#ffd0ea'); Sound.meow();
+          if (!gearUsed.food) { gearUsed.food = true; grabLoot(Math.round(player.col), player.row); score = points; updateHud(); }
+        }
         if (c.phase === 'pounce' && !c.pushed && u > .58 && u < .90 && Math.abs(c.row - player.row) < .7 && Math.abs(c.x - (player.col + .5)) < .9) {
           const before = Math.round(player.col);
           move(-c.side, 0);                         // von links +1, von rechts −1
@@ -1556,6 +1716,7 @@
             popup(player.col + .5, player.row + 1.2, 'MIAU!', '#ffd0ea');
             burst(player.col + .5, player.row + .4, 8, ['#ffd0ea', '#ffffff'], 1.6, .4);
             Sound.meow();
+            react('cat');
           }
         }
         if (c.t <= 0) {
@@ -1586,7 +1747,7 @@
     player.maxRow = nr;
     combo++; comboTimer = COMBO_WINDOW;
     const m = Math.min(5, 1 + Math.floor(combo / 6));
-    if (m > mult) { mult = m; Sound.combo(m); popup(nc + .5, nr + 1, '×' + m + ' COMBO', P.cyan); }
+    if (m > mult) { mult = m; Sound.combo(m); popup(nc + .5, nr + 1, '×' + m + ' COMBO', P.cyan); if (m === 5) react('combo'); }
     mult = m;
     points += mult * rows * scoreMul();
     if (mode === 'trip') {
@@ -1634,6 +1795,10 @@
     if (tr.safehouse && !inSafehouse) {
       inSafehouse = true;
       if (heat > .3) { popup(nc + .5, nr + 1, 'UNTERGETAUCHT', P.cyan); Sound.safe(); }
+      if (loot > bankedLoot) {                        // Beute bunkern: ab jetzt sicher, auch wenn du stirbst
+        popup(nc + .5, nr + 1.7, 'GEBUNKERT ◆ ' + (loot - bankedLoot), P.gold);
+        bankedLoot = loot; updateBank(); Sound.safe(); react('bank', true);
+      }
     } else if (!tr.safehouse) inSafehouse = false;
     score = points;
     updateHud();
@@ -1649,6 +1814,8 @@
     nearMiss(player.row, player.col, false);        // in letzter Sekunde ausgewichen?
     burst(player.col + .5, player.row + .2, 5, [P.cyan, P.violet], 1.2, .35);
     commitHop(nc, nr, 1);
+    if (dr > 0) idleT = 0;
+    if (dr < 0) react('back');
     if (nr > player.maxRow) progress(nc, nr, 1);
     landOn(nc, nr);
     if (navigator.vibrate) navigator.vibrate(8);
@@ -1663,7 +1830,8 @@
       if (c >= 0 && c < COLS && !solidAt(c, nr)) { nc = c; break; }
     }
     if (nc < 0) return;                            // nirgends frei: Sprung abbrechen, Cooldown startet nicht
-    leapCd = LEAP_CD;
+    if (gear.akku && !gearUsed.akku) gearUsed.akku = true; else leapCd = LEAP_CD;   // Leap-Akku: der erste Sprung kostet keine Pause
+    react('leap');
     nearMiss(player.row, player.col, false);
     burst(player.col + .5, player.row + .2, 14, [P.gold, P.cyan, '#ffffff'], 2.4, .5);
     commitHop(nc, nr, rows);
@@ -1699,7 +1867,7 @@
     if (state === 'play' && (e.code === 'Space' || e.code === 'ShiftLeft' || e.code === 'ShiftRight')) { e.preventDefault(); superLeap(); return; }
     if (state !== 'play') {
       if (document.getElementById('leaderboard').hidden && document.getElementById('wardrobe').hidden &&
-          document.getElementById('districts').hidden && document.getElementById('archive').hidden && (k || e.code === 'Space' || e.code === 'Enter')) handleOverlayTap();
+          document.getElementById('districts').hidden && document.getElementById('archive').hidden && document.getElementById('shop').hidden && (k || e.code === 'Space' || e.code === 'Enter')) handleOverlayTap();
       return;
     }
     if (k) { e.preventDefault(); move(k[0], k[1]); }
@@ -1731,13 +1899,14 @@
     Sound.setTempo(mode === 'trip' ? TRIP.bpm : 112, mode === 'trip' ? 5 : 0);
     Sound.init(); Sound.duck(false);
     runs++; try { localStorage.setItem('nh-runs', runs); } catch (e) {}
-    reset();
+    reset(true);
     document.getElementById('start').hidden = true;
     document.getElementById('over').hidden = true;
     document.getElementById('leaderboard').hidden = true;
     document.getElementById('wardrobe').hidden = true;
     document.getElementById('districts').hidden = true;
     document.getElementById('archive').hidden = true;
+    document.getElementById('shop').hidden = true;
     state = 'intro'; introT = 0; introClick = false;
     // Story-Einstieg: beim allerersten Run die Intro-Zeilen, bei neuem Rang ein Kapitel-Banner
     if (!story.intro) { RADIO.intro.forEach(([v, t]) => say(v, t)); story.intro = true; saveStory(); }
@@ -1757,6 +1926,14 @@
     if (key) { if (radioSaid[key]) return; radioSaid[key] = true; }
     const list = RADIO[pool];
     say(voice, list[Math.floor(Math.random() * list.length)]);
+  }
+  // Reaktion auf eine Aktion: nur wenn der Funk frei ist, mit Pause dazwischen, jede Sorte einmal pro Run
+  function react(pool, force) {
+    if (state !== 'play' || radioSaid['re-' + pool]) return;
+    if (!force && (reactCd > 0 || radioCur || radioQ.length || Math.random() > REACT.chance)) return;
+    radioSaid['re-' + pool] = true; reactCd = REACT.cooldown;
+    const list = RADIO[pool];
+    say(REACT.voice[pool] || 'spiegel', list[Math.floor(Math.random() * list.length)]);
   }
   const radioEl = document.getElementById('radio'), radioWho = document.getElementById('radioWho'), radioText = document.getElementById('radioText');
   function updateRadio(dt) {
@@ -1795,6 +1972,7 @@
         popup(px + .5, row + 1, 'KNAPP! +' + nmBonus, P.magenta);
         burst(px + .5, row + .5, 12, [P.magenta, '#ffffff'], 2, .4);
         Sound.near();
+        react('near');
         if (!reduceMotion) slow = .14;
         return;
       }
@@ -1886,7 +2064,9 @@
     points += lootVal;
     Sound.loot();
     popup(c + .5, r + 1, '+' + lootVal, P.gold);
-    if (!(pw.ghost > 0)) heat = Math.min(5, heat + .45);   // im Tarnmodus bleibt Heat eingefroren
+    const heatGain = .45 * (gear.kalt && player.row < 30 ? .5 : 1);   // Kaltstart: bis Reihe 30 halb so heiß
+    if (!(pw.ghost > 0)) heat = Math.min(5, heat + heatGain);   // im Tarnmodus bleibt Heat eingefroren
+    if (loot - bankedLoot >= 8) react('rich');
     burst(c + .5, r, 18, [P.gold, '#fff3b0', P.magenta], 2.5, .6);
     if (navigator.vibrate) navigator.vibrate([10, 20, 10]);
   }
@@ -1904,7 +2084,13 @@
     document.getElementById('heat').classList.toggle('hot', lvl >= 3);
   }
 
+  const bankEl = document.getElementById('bank');
+  function updateBank() {
+    const open = loot - bankedLoot;
+    bankEl.innerHTML = [bankedLoot ? `<b>${bankedLoot} sicher</b>` : '', open ? `<em>${open} offen</em>` : ''].filter(Boolean).join(' · ');
+  }
   function updateHud() {
+    updateBank();
     document.getElementById('loot').textContent = '◆ ' + loot;
     document.getElementById('score').textContent = score;
     document.getElementById('best').textContent = (mode === 'daily' ? 'Daily ' : mode === 'trip' ? 'Trip ' : 'Best ') + Math.max(mode === 'daily' ? dailyBest : mode === 'trip' ? tripBest : best, score);
@@ -1920,9 +2106,11 @@
       popup(x, player.row + 1.2, 'SCHILD GEPLATZT', P.cyan);
       drones = drones.filter(d => Math.abs(d.row - player.row) > 1);   // EMP holt Drohnen in der Nähe runter
       Sound.shieldBreak();
+      react('shield');
       if (!reduceMotion) shake = .15;
       return;
     }
+    if (gear.revive && !gearUsed.revive) { gearUsed.revive = true; revive(); return; }
     cause = why || 'car';
     state = 'dead'; deadAt = performance.now();
     if (cause === 'data') Sound.splash();
@@ -1936,6 +2124,12 @@
     shake = reduceMotion ? 0 : 0.35; glitch = reduceMotion ? 0 : 0.4;
     if (navigator.vibrate) navigator.vibrate([40, 30, 60]);
     checkMissions();
+    // Abrechnung: Gebunkertes ist sicher, von der offenen Beute geht SHOP.deathLoss verloren
+    const openLoot = loot - bankedLoot, lost = Math.round(openLoot * SHOP.deathLoss);
+    const earned = (bankedLoot + openLoot - lost) * SHOP.lootCredit;
+    wallet.credits += earned; saveWallet();
+    const creditLine = `<b>+${earned + missionCredits} Credits</b>` + (lost ? ` · <em>${lost * SHOP.lootCredit} verloren</em> (nicht gebunkert)` : '') +
+      (missionCredits ? ` · davon ${missionCredits} aus Missionen` : '') + ` · Kasse ${wallet.credits}`;
     saveLeaderboardRun();
     const prevBest = mode === 'daily' ? dailyBest : mode === 'trip' ? tripBest : best;
     if (mode === 'daily') { if (score > dailyBest) { dailyBest = score; try { localStorage.setItem('nh-daily-' + dayKey, dailyBest); } catch (e) {} } }
@@ -1949,6 +2143,7 @@
     setTimeout(() => {
       document.getElementById('overTag').textContent = cause === 'drone' ? 'Von Drohne gescannt' : cause === 'data' ? 'Im Datenstrom gelöscht' : cause === 'rail' ? 'Von der Magnetbahn erfasst' : cause === 'laser' ? 'Vom Laser gegrillt' : cause === 'hunter' ? 'Der Jäger war schneller' : 'Geflasht';
       document.getElementById('overScore').textContent = score;
+      document.getElementById('creditsOver').innerHTML = creditLine;
       const rec = score > prevBest && score > 0;
       document.getElementById('overBest').textContent = `◆ ${loot} Beute · Reihe ${player.maxRow} · ` + (rec ? 'Neuer Rekord' : 'Rekord: ' + Math.max(prevBest, score));
       document.getElementById('overMode').textContent = (mode === 'daily' ? `Daily Run ${dayKey} · ` : mode === 'trip' ? `Cosmic Neon-Trip · Stufe ${ROMAN[tripStage - 1]} · ${shownRun.beats || 0} Beats · ` : '') + district.name;
@@ -1975,6 +2170,73 @@
     }, 450);
   }
 
+  // Zweite Chance: auf der nächsten sicheren Reihe (Gasse, Platz, Park – kein Laser) wieder aufstehen
+  function revive() {
+    let tr = -1;
+    for (let d = 0; d <= 10 && tr < 0; d++) for (const r of [player.row - d, player.row + d]) {
+      const row = getRow(r);
+      if (r < Math.floor(camRow) || row.type !== 'safe' || row.laser) continue;
+      let free = false; for (let c = 0; c < COLS; c++) if (!solidAt(c, r)) free = true;
+      if (free) { tr = r; break; }
+    }
+    if (tr < 0) tr = player.row;
+    let nc = Math.round(Math.max(0, Math.min(COLS - 1, player.col)));
+    for (const off of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8]) {
+      const c = nc + off;
+      if (c >= 0 && c < COLS && !solidAt(c, tr)) { nc = c; break; }
+    }
+    player.col = player.fromCol = nc; player.row = player.fromRow = tr; player.hopT = 1.35; player.landed = true;
+    invuln = 2;
+    drones = drones.filter(d => Math.abs(d.row - tr) > 2);
+    if (hunter.on) hunter.row = Math.min(hunter.row, tr - HUNTER.shake);
+    combo = 0; mult = 1; updateCombo();
+    burst(nc + .5, tr + .5, 40, [P.gold, '#ffffff', P.cyan], 3.5, .8);
+    popup(nc + .5, tr + 1.3, 'ZWEITE CHANCE', P.gold);
+    Sound.sting('win'); if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+    if (!reduceMotion) shake = .2;
+    react('revive', true);
+  }
+
+  // ---------- Passanten ----------
+  // Reine Kulisse: keine Kollision, kein Einfluss auf Punkte. Laufen nie durch Gebäude oder Bäume.
+  const PED_KINDS = ['gasse', 'platz', 'spawn', 'park'];
+  function updatePeds(dt) {
+    const lo = Math.floor(camRow), hi = lo + Math.ceil(H / cell) + 1;
+    peds = peds.filter(p => p.row >= lo - 1 && p.row <= hi + 2 && p.life > 0);
+    if (peds.length < PEDS.max && Math.random() < dt * 4) {
+      const row = lo + 2 + Math.floor(Math.random() * Math.max(1, hi - lo - 2)), r = getRow(row);
+      if (r.type === 'safe' && !r.safehouse && PED_KINDS.includes(r.kind) && row !== player.row) {
+        const fc = []; for (let c = 0; c < COLS; c++) if (!solidAt(c, row)) fc.push(c);
+        if (fc.length) peds.push({ row, x: fc[Math.floor(Math.random() * fc.length)] + .3 + Math.random() * .4, dir: Math.random() < .5 ? -1 : 1,
+          ph: Math.random() * 6.28, flee: false, life: 1, umb: Math.random() < PEDS.umbrella, col: pick(district.deco) });
+      }
+    }
+    const panic = state === 'play' && (heat >= PEDS.fleeHeat || evActive('razzia'));
+    for (const p of peds) {
+      if (panic && !p.flee) { p.flee = true; p.dir = p.x < player.col + .5 ? -1 : 1; }   // weg von dir
+      const nx = p.x + p.dir * (p.flee ? PEDS.fleeSpeed : PEDS.speed) * dt, nc = Math.floor(nx + p.dir * .2);
+      if (nc < 0 || nc >= COLS || solidAt(nc, p.row)) { if (p.flee) p.life -= dt * 3; else p.dir *= -1; }   // fliehend: verschwindet im Hauseingang
+      else p.x = nx;
+    }
+  }
+  function drawPed(p, t) {
+    const x = p.x * cell, y = rowY(p.row) + cell * .78, sz = cell * 1.5, run = p.flee ? 18 : 7;
+    const step = Math.sin(t * run + p.ph) * sz * .05;
+    ctx.globalAlpha = Math.max(0, p.life) * .9;
+    ctx.fillStyle = 'rgba(0, 0, 0, .35)'; ctx.beginPath(); ctx.ellipse(x, y + sz * .02, sz * .09, sz * .03, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#5b4a94'; ctx.lineWidth = sz * .035; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x, y - sz * .1); ctx.lineTo(x - step, y); ctx.moveTo(x, y - sz * .1); ctx.lineTo(x + step, y); ctx.stroke();   // Beine
+    ctx.fillStyle = '#5b4a94'; rr(ctx, x - sz * .055, y - sz * .26, sz * .11, sz * .17, sz * .04); ctx.fill();                              // Mantel
+    ctx.fillStyle = p.col; ctx.fillRect(x - sz * .055, y - sz * .26, sz * .11, sz * .03);                                                  // Neon-Kragen
+    ctx.fillStyle = '#8a76c8'; ctx.beginPath(); ctx.arc(x, y - sz * .31, sz * .045, 0, Math.PI * 2); ctx.fill();                          // Kopf
+    if (p.flee) { ctx.strokeStyle = '#5b4a94'; ctx.beginPath(); ctx.moveTo(x - sz * .05, y - sz * .24); ctx.lineTo(x - sz * .1, y - sz * .36); ctx.moveTo(x + sz * .05, y - sz * .24); ctx.lineTo(x + sz * .1, y - sz * .36); ctx.stroke(); }   // Arme hoch
+    else if (p.umb && weather !== 'smog') {           // Schirm mit Neon-Rand
+      ctx.fillStyle = 'rgba(13, 2, 33, .85)'; ctx.beginPath(); ctx.arc(x, y - sz * .36, sz * .14, Math.PI, 0); ctx.fill();
+      ctx.strokeStyle = p.col; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y - sz * .36, sz * .14, Math.PI, 0); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
   // ---------- Regen ----------
   const rain = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), len: rand(.012, .035), sp: rand(.5, 1.1) }));
 
@@ -1983,7 +2245,15 @@
     if (state === 'intro') {
       introT += dt;
       if (!introClick && introT >= INTRO.glassesTo) { introClick = true; Sound.shades(); if (navigator.vibrate) navigator.vibrate(12); }
-      if (introT >= INTRO.close + INTRO.zoom) state = 'play';
+      if (introT >= INTRO.close + INTRO.zoom) {
+        state = 'play';
+        if (bannerEl.hidden && weather !== 'regen') {    // Wetter ansagen (Regen ist der Normalfall)
+          document.documentElement.style.setProperty('--ev', weather === 'schnee' ? '#ff6bd6' : '#b8c46a');
+          document.getElementById('bannerTitle').textContent = WEATHER[weather].name;
+          document.getElementById('bannerSub').textContent = WEATHER[weather].sub;
+          bannerEl.hidden = false; hintLeft = 1.6;
+        }
+      }
     }
     const level = Math.floor(heat);
     const slowF = pw.slow > 0 ? .4 : 1;              // Zeitlupe-Hack bremst alles außer dich
@@ -2022,6 +2292,8 @@
         if (c.x < 0) c.x += r.span;
       }
     }
+    updatePeds(dt);
+    for (const f of snow) { f.y += f.sp * dt; f.x += Math.sin(lastT / 900 + f.ph) * .02 * dt; if (f.y > 1.03) { f.y = -.03; f.x = Math.random(); } }
     for (const d of rain) { d.y += d.sp * dt; d.x -= d.sp * dt * .12; if (d.y > 1.05) { d.y = -.05; d.x = Math.random() * 1.1; } }
     for (const p of particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .92; p.vy *= .92; p.life -= dt; }
     particles = particles.filter(p => p.life > 0);
@@ -2080,6 +2352,13 @@
           }
         }
       } else droneTimer = Math.max(droneTimer, 2);
+      if (gear.bribe && !gearUsed.bribe && heat >= 4) {   // Schmiergeld: einmal Heat −2
+        gearUsed.bribe = true; heat -= 2;
+        popup(player.col + .5, player.row + 1.6, 'SCHMIERGELD · HEAT −2', P.gold); Sound.sting('win');
+      }
+      reactCd = Math.max(0, reactCd - dt);
+      idleT += dt;
+      if (idleT > 5 && player.maxRow > 10) react('still');
       updateHeatHud();
       Sound.setIntensity(level);
       checkMissions();
@@ -2247,6 +2526,37 @@
         ctx.globalAlpha = 1;
       }
     }
+  }
+  // Holo-Werbung: senkrechte Schrift an einer Randfassade, über alle Reihen eines Gassen-Blocks
+  function drawHolos(lo, hi, t, now) {
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let i = lo - 3; i <= hi; i++) {
+      const r = getRow(i);
+      if (!r.cfirst || (r.kind !== 'gasse' && r.kind !== 'platz') || !rowRevealed(i, now)) continue;
+      let depth = 1;
+      while (!getRow(i + depth - 1).clast && depth < 4) depth++;
+      for (const col of [0, COLS - 1]) {
+        if (!r.blocks.includes(col)) continue;
+        const h = hashRow('holo' + col, i);
+        if (h % HOLO.share) continue;
+        const max = Math.floor(depth * 3.2);                     // so viele Buchstaben passen übereinander
+        const near = state === 'play' && player.row >= i - HOLO.near && player.row <= i + depth - 1 + HOLO.near;
+        const fits = HOLO.words.filter(w => w.length <= max);
+        if (!fits.length) continue;
+        let word = fits[(h >>> 3) % fits.length], col2 = r.hue || P.cyan;
+        if (near && (h >>> 5) % 2 && HOLO.nearWord.length <= max) { word = HOLO.nearWord; col2 = '#ff2a4d'; }
+        if (Math.random() < .03) continue;                       // Flackern
+        const x = col * cell, top = rowY(i + depth - 1) + cell * .1, hgt = depth * cell - cell * .2;
+        ctx.fillStyle = 'rgba(4, 1, 10, .9)'; ctx.fillRect(x + cell * .17, top, cell * .66, hgt);
+        ctx.strokeStyle = col2; ctx.globalAlpha = .75; ctx.lineWidth = 1.5; ctx.strokeRect(x + cell * .17, top, cell * .66, hgt);
+        ctx.globalAlpha = .9 + .1 * Math.sin(t * 6 + i); ctx.fillStyle = col2;
+        ctx.font = `900 ${Math.round(cell * .24)}px Orbitron, sans-serif`;
+        const step = hgt / word.length;
+        for (let k = 0; k < word.length; k++) ctx.fillText(word[k], x + cell / 2, top + step * (k + .5));
+        ctx.globalAlpha = 1;
+      }
+    }
+    ctx.textBaseline = 'alphabetic';
   }
   // Straßennamen: nur auf der ersten Reihe eines Blocks
   function drawNames(lo, hi) {
@@ -2653,6 +2963,7 @@
         }
       }
     }
+    drawHolos(lo, hi, t, now);
     drawNames(lo, hi);
     drawReveal(lo, hi, now);                       // Bau-Overlay: nach Straßen, Autos und Namen, vor Horizont, Katzen und Figur
     drawCityAtmosphere(t);
@@ -2661,6 +2972,7 @@
       if (ry > H + cell || ry < -cell * 2 || !rowRevealed(Math.round(c.row), now)) continue;
       drawCat(c, t);
     }
+    for (const p of peds) { const ry = rowY(p.row); if (ry > -cell && ry < H + cell && rowRevealed(p.row, now)) drawPed(p, t); }
     drawFigure(t, b);
     // Stadt-Dunst: pink von oben, blau von unten, violett an den Seiten
     // (Stadt-Dunst liegt als CSS-Ebene #haze über dem Canvas – kostet so keine Rechenzeit pro Frame)
@@ -2805,14 +3117,24 @@
     }
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'lighter';
-    // Regen
-    ctx.globalAlpha = .22; ctx.strokeStyle = P.violet; ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (const d of rain) { const x = d.x * W, y = d.y * H; ctx.moveTo(x, y); ctx.lineTo(x - d.len * H * .12, y + d.len * H); }
-    ctx.stroke();
-    ctx.fillStyle = P.cyan; ctx.globalAlpha = .28;                           // kleine Cyan-Aufschläge unten
-    for (const d of rain) if (d.y > .88 && d.y < 1.04) { ctx.beginPath(); ctx.ellipse(d.x * W, d.y * H, 3 + (d.y - .88) * 30, 1.2, 0, 0, Math.PI * 2); ctx.fill(); }
+    // Wetter: Regen (Smog: nur ein Drittel der Tropfen) oder Neon-Schnee
+    if (weather === 'schnee') {
+      for (const f of snow) { ctx.globalAlpha = .55; ctx.fillStyle = f.c; ctx.fillRect(f.x * W, f.y * H, f.s, f.s); }
+    } else {
+      const every = weather === 'smog' ? 3 : 1;
+      ctx.globalAlpha = .22; ctx.strokeStyle = P.violet; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let k = 0; k < rain.length; k += every) { const d = rain[k], x = d.x * W, y = d.y * H; ctx.moveTo(x, y); ctx.lineTo(x - d.len * H * .12, y + d.len * H); }
+      ctx.stroke();
+      ctx.fillStyle = P.cyan; ctx.globalAlpha = .28;                         // kleine Cyan-Aufschläge unten
+      for (let k = 0; k < rain.length; k += every) { const d = rain[k]; if (d.y > .88 && d.y < 1.04) { ctx.beginPath(); ctx.ellipse(d.x * W, d.y * H, 3 + (d.y - .88) * 30, 1.2, 0, 0, Math.PI * 2); ctx.fill(); } }
+    }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    if (weather === 'smog') {                                                // gelbgrüner Dunst, drei langsam ziehende Schwaden
+      ctx.fillStyle = 'rgba(120, 130, 50, .07)'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(150, 160, 80, .06)';
+      for (let k = 0; k < 3; k++) { const y = (((t * 9 + k * H / 3 + camRow * cell * .3) % H) + H) % H; ctx.fillRect(0, y, W, cell * 1.4); }
+    }
     ctx.restore();
     ctx.fillStyle = vignette; ctx.fillRect(0, 0, W, H);                      // Vignette: Mitte klar, Rand dunkler
     if (mode === 'trip' && state !== 'menu') { if (fxLow || fxAuto) tripFresh = true; else tripOptics(t); }
@@ -2880,6 +3202,8 @@
   document.getElementById('wardrobeBackBtn').addEventListener('click', showStart);
   document.getElementById('districtBtn').addEventListener('click', openDistricts);
   document.getElementById('archiveBtn').addEventListener('click', openArchive);
+  document.getElementById('shopBtn').addEventListener('click', openShop);
+  document.getElementById('shopBackBtn').addEventListener('click', showStart);
   document.getElementById('archiveBackBtn').addEventListener('click', showStart);
   document.getElementById('districtChooseBtn').addEventListener('click', chooseDistrict);
   document.getElementById('districtBackBtn').addEventListener('click', showStart);
