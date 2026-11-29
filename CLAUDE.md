@@ -18,6 +18,8 @@ Neon Hustle: ein Endless-Hopper im Neon-Cyberpunk-Look, gebaut als Web-Spiel fü
 - Kein `shadowBlur` pro Frame; Glühen in Sprites backen.
 - **Daily bleibt deterministisch**: jede Reihe aus `mulberry32(hashStr(runSeed + ':' + i))`, Landschaft aus `landSeed`, Katzen-Reihen aus Hashes. Reihen werden immer der Reihe nach erzeugt. Kein `Math.random()` in der Reihenerzeugung.
 - In Gassen und Plätzen bleiben die Spalten 2–6 frei, Parks haben eine Lücke von 3 Spalten mit freier Mitte. Beute, Power-ups und Laser-Lücken liegen nie unter Gebäuden oder Bäumen.
+- **Schwarzmarkt-Ausrüstung wirkt nie im Daily** und wird dort auch nicht verbraucht. Teile geben Optionen, keine dauerhafte Stärke.
+- Wetter, Passanten, Holo-Werbung und Funk-Reaktionen sind Kulisse: kein Einfluss auf Kollisionen oder Reihenerzeugung. Das Wetter kommt aus dem Seed (`hashStr(runSeed + ':wetter')`).
 - `prefers-reduced-motion`: Nachbilder, Trip-Optik und starkes Wackeln aus.
 
 ## Story

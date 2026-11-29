@@ -40,15 +40,18 @@
 - Stadt aus Blöcken (`beginCity`, `city`, `solidAt`): Avenue, Zebrastreifen, Gasse, Platz, Park, Fluss; Landschaft aus Value-Noise/FBM (`landSeed`); Bau-Animation (`BUILD`); niedriger Horizont mit Laternen, Vignette
 - Cosmic Neon-Trip (ab Rang Runner, `TRIP`): schneller, Punkte ×2, Beat-Sprung-Bonus, Stufen alle 25 Reihen, psychedelische Effekte (abschaltbar), eigene Bestenliste
 - Story „Die Spiegelkönigin“ (Schneewittchen-Motiv, leiser psychologischer Horror): Der Jäger als Verfolger (`HUNTER`), 16 Erinnerungs-Splitter in 5 Kapiteln (`MEMORIES`, `CHAPTERS`), Funksprüche von SPIEGEL und Eins (`RADIO`), Archiv-Screen
+- Schwarzmarkt (`SHOP`, `ITEMS`): Credits aus Beute und Missionen, Bunkern im Safehouse, 30 % Verlust der ungebunkerten Beute beim Tod; sechs Teile für einen Run, 2 Slots, nie im Daily
+- Lebendige Stadt: Wetter pro Run aus dem Seed (`WEATHER`), fliehende Passanten (`PEDS`), Holo-Werbung (`HOLO`), Funk-Reaktionen auf Aktionen (`REACT`)
 - Bestenliste (lokal): Top 10 für Standard und Daily getrennt, mit Datum und Bezirk
 - Garderobe: vier Outfits (Syndikat-Kurier, Neonläufer, Nachtgeist, Pulse-Rider), freigeschaltet bei 0/4/8/12 Sternen; ändern nur die Farben
 - Bezirke: Sektor 7, Hafen 9, Neon-Basar, Kuppelstadt, Untergrund, freigeschaltet über den Rang (0–4); eigene Palette und Reihen-Mischung (`DISTRICTS`), Steuerung und Punkte gleich. Der Daily Run spielt immer in Sektor 7.
 
 ## Roadmap
 
-1. **Zwei Bezirke über dem höchsten Rang:** Skydeck (schnelle Magnetbahnen, lange Datenkanal-Blöcke) und Spiegelbezirk (gleichmäßiger, sehr dichter Verkehr), je mit eigener Palette, Mischung und Freischaltung.
-2. **Abzeichen-Schrank:** eigener Screen mit Kacheln je Bezirk und den erreichten Rängen; gesperrte Kacheln abgedunkelt mit Rang-Anforderung.
-3. **Später / nur wenn Zeit:** Outfits mit Beute kaufen, Boss (Polizei-Mech).
-4. **Veröffentlichung:** GitHub Pages einschalten (siehe README); App Store nur mit Mac und Developer-Account.
+1. **Aufträge mitten im Run** (Paket in X Reihen zum Marker: annehmen oder ablehnen), danach **Implantate** (dauerhaft, je ein Vor- und Nachteil, höchstens 3, nicht im Daily) und Kosmetik für Credits.
+2. **Zwei Bezirke über dem höchsten Rang:** Skydeck (schnelle Magnetbahnen, lange Datenkanal-Blöcke) und Spiegelbezirk (gleichmäßiger, sehr dichter Verkehr), je mit eigener Palette, Mischung und Freischaltung.
+3. **Abzeichen-Schrank:** eigener Screen mit Kacheln je Bezirk und den erreichten Rängen; gesperrte Kacheln abgedunkelt mit Rang-Anforderung.
+4. **Später / nur wenn Zeit:** Boss (Polizei-Mech), Rivalen-Kurier.
+5. **Veröffentlichung:** GitHub Pages einschalten (siehe README); App Store nur mit Mac und Developer-Account.
 
-**Nicht vor Version 1:** Shop, Skins, mehrere Charaktere.
+**Nicht vor Version 1:** mehrere Charaktere.
